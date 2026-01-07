@@ -50,6 +50,7 @@ out/
 .project
 .classpath
 .settings/
+.metadata/
 
 # NetBeans
 /nbproject/private/
