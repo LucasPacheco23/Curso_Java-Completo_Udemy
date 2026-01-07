@@ -1,0 +1,50 @@
+package application;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.text.ParseException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+
+import entities.Candidate;
+
+public class Program {
+
+	public static void main(String[] args) throws ParseException {
+		
+		Scanner sc = new Scanner(System.in);
+		
+		System.out.print("Enter file full path: ");
+		String path = sc.nextLine();
+		
+		try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+			
+			Map<Candidate, Integer> map = new HashMap<>();
+			
+			String line = br.readLine();
+			String[] fields = line.split(",");
+			while (line != null) {
+				String name = fields[0];
+				int numberVotes = Integer.parseInt(fields[1]);
+				
+				Candidate candidate = new Candidate(name, numberVotes);
+				if (map.containsKey(candidate) == false) {
+					map.put(candidate, candidate.getNumberVotes());
+				}
+				else {
+					candidate.sumNumberVotes(numberVotes);
+				}
+			}
+		}
+		catch (IOException e) {
+			System.out.println("Error: " + e.getMessage());
+		}
+		
+		
+		
+		sc.close();
+	}
+
+}
